@@ -674,7 +674,7 @@ function killEnemy(e){
     }
   }
   else if(Math.random()<.42){
-    let loot=['Vitality Shard','Void Dust','Old Coin'];
+    let loot=['Vitality Shard','Void Dust','Worthless coin'];
     let found=loot[Math.floor(Math.random()*loot.length)];
 
     if(found==='Vitality Shard'){
@@ -683,8 +683,8 @@ function killEnemy(e){
     else if(found==='Void Dust'){
       player().void=Math.min(10,player().void+2);
 
-      const before=state.damageBonus||0;
-      state.damageBonus=Math.min(4,before+1);
+      const before=state.damageBonus||4;
+      state.damageBonus=Math.min(4,before+2);
 
       toast('VOID DUST · DAMAGE +'+(state.damageBonus-before));
     }
